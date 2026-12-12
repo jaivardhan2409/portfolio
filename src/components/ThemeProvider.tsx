@@ -15,12 +15,12 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const stored = localStorage.getItem("portfolio-theme") as Theme | null;
     const initial: Theme =
-      stored === "light" || stored === "dark" ? stored : "dark";
+      stored === "light" || stored === "dark" ? stored : "light";
     setTheme(initial);
     document.documentElement.classList.remove("dark", "light");
     document.documentElement.classList.add(initial);

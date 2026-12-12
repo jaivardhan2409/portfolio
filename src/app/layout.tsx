@@ -38,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable} dark`}
+      className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable} light`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--bg-dominant)] text-[var(--text-primary)] antialiased">

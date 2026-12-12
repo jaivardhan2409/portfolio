@@ -25,7 +25,10 @@ const SECTION_CONFIG: Record<string, { moment: string; message: string }> = {
   home: { moment: "wave", message: "Welcome. Click me to say hi." },
   about: { moment: "cool", message: "Scanning C++, React & Next.js stack." },
   projects: { moment: "party", message: "Podify runs on Gemini orchestration." },
-  journey: { moment: "wink", message: "Tracing LPU, Security & Hackathon logs." },
+  certifications: {
+    moment: "wink",
+    message: "Verified DSA, Cloud & Java credentials.",
+  },
   contact: { moment: "love", message: "Inbox is open. Send a transmission." },
 };
 

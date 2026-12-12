@@ -3,9 +3,10 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDownRight, Download, MapPin, Moon, Sun } from "lucide-react";
+import { ArrowDownRight, Download, Moon, Sun } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
 import { FlipWords } from "@/components/ui/flip-words";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { useTheme } from "@/components/ThemeProvider";
 import { PROFILE } from "@/data/portfolio";
 
@@ -22,49 +23,33 @@ export default function HeroSection() {
         fill={theme === "light" ? "#0099CC" : "#00D4FF"}
       />
 
-      {/* Editorial Top Bar */}
+      {/* Minimal Top Bar with Theme Toggle */}
       <motion.header
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5"
+        className="relative z-10 flex items-center justify-end pb-5"
       >
-        <div className="flex items-center gap-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent-glow)]" />
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--text-secondary)]">
-            {PROFILE.handle}.me
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3 sm:gap-5 font-mono text-xs text-[var(--text-muted)]">
-          <span className="hidden items-center gap-1.5 sm:inline-flex">
-            <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" />
-            {PROFILE.university}
-          </span>
-          <span className="rounded-full border border-[var(--border-accent)] bg-[var(--bg-surface)] px-3 py-1 text-[var(--accent)]">
-            AVAILABLE FOR ROLES
-          </span>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
-          >
-            {theme === "dark" ? (
-              <>
-                <Sun className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span>Light</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span>Dark</span>
-              </>
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={
+            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+          }
+          className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+        >
+          {theme === "dark" ? (
+            <>
+              <Sun className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>Light</span>
+            </>
+          ) : (
+            <>
+              <Moon className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>Dark</span>
+            </>
+          )}
+        </button>
       </motion.header>
 
       {/* Hero Main Grid */}
@@ -113,12 +98,19 @@ export default function HeroSection() {
               <Download className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
               Resume PDF
             </a>
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              Explore Work
-              <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            <a href="#projects" className="group inline-block rounded-full">
+              <LiquidGlass
+                tint={0.14}
+                scale={28}
+                bevelDepth={10}
+                aberration={2}
+                frost={0.6}
+                className="shadow-[0_10px_30px_rgb(0_0_0/0.16),inset_0_1px_0_rgb(255_255_255/0.4)]"
+                contentClassName="inline-flex items-center gap-2 px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]"
+              >
+                Explore Work
+                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </LiquidGlass>
             </a>
           </motion.div>
         </div>
@@ -151,16 +143,7 @@ export default function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Editorial Footer Meta */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.45 }}
-        className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-5 font-mono text-xs text-[var(--text-muted)]"
-      >
-        <span>FULL STACK DEVELOPER</span>
-        <span>SCROLL TO EXPLORE</span>
-      </motion.div>
+      <div className="h-4" />
     </section>
   );
 }

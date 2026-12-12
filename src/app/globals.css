@@ -1,25 +1,6 @@
 @import "tailwindcss";
 
 :root,
-html.dark {
-  /* 70% Dominant - Main Canvas */
-  --bg-dominant: #090D12;
-  /* 30% Secondary - Elevated Surfaces, Borders & Ink */
-  --bg-surface: #19232D;
-  --bg-surface-alt: #0E141B;
-  --bg-dock: rgba(25, 35, 45, 0.88);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-accent: rgba(0, 212, 255, 0.35);
-  --text-primary: #F1F5F9;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  /* 10% Accent - Electric Cyan */
-  --accent: #00D4FF;
-  --accent-contrast: #090D12;
-  --accent-glow: rgba(0, 212, 255, 0.35);
-  --grid-line: rgba(255, 255, 255, 0.03);
-}
-
 html.light {
   /* 70% Dominant - Crisp Editorial Canvas */
   --bg-dominant: #F8FAFC;
@@ -37,6 +18,25 @@ html.light {
   --accent-contrast: #FFFFFF;
   --accent-glow: rgba(0, 153, 204, 0.25);
   --grid-line: rgba(15, 23, 42, 0.045);
+}
+
+html.dark {
+  /* 70% Dominant - Main Canvas */
+  --bg-dominant: #090D12;
+  /* 30% Secondary - Elevated Surfaces, Borders & Ink */
+  --bg-surface: #19232D;
+  --bg-surface-alt: #0E141B;
+  --bg-dock: rgba(25, 35, 45, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(0, 212, 255, 0.35);
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  /* 10% Accent - Electric Cyan */
+  --accent: #00D4FF;
+  --accent-contrast: #090D12;
+  --accent-glow: rgba(0, 212, 255, 0.35);
+  --grid-line: rgba(255, 255, 255, 0.03);
 }
 
 @theme inline {

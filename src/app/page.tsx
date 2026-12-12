@@ -6,7 +6,7 @@ import {
   Home,
   User,
   FolderGit2,
-  Compass,
+  Award,
   Mail,
   FileText,
   Sun,
@@ -38,9 +38,9 @@ export default function PortfolioPage() {
       href: "#projects",
     },
     {
-      title: "Journey",
-      icon: <Compass className="h-4 w-4" />,
-      href: "#journey",
+      title: "Certifications",
+      icon: <Award className="h-4 w-4" />,
+      href: "#certifications",
     },
     { title: "Contact", icon: <Mail className="h-4 w-4" />, href: "#contact" },
     {
@@ -62,7 +62,7 @@ export default function PortfolioPage() {
   ];
 
   useEffect(() => {
-    const sectionIds = ["home", "about", "projects", "journey", "contact"];
+    const sectionIds = ["home", "about", "projects", "certifications", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

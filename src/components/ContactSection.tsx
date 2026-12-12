@@ -45,10 +45,7 @@ export default function ContactSection() {
           transition={{ duration: 0.5 }}
           className="mb-14"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
-            Direct Connect
-          </span>
-          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">
+          <h2 className="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">
             Let&apos;s build something sharp.
           </h2>
         </motion.div>
@@ -120,10 +117,6 @@ export default function ContactSection() {
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
-            </div>
-
-            <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-8 py-5 font-mono text-xs text-[var(--text-muted)] shadow-sm">
-              <span>{new Date().getFullYear()} Jaivardhan Singh. Built with Next.js, Aceternity UI &amp; React Three Fiber.</span>
             </div>
           </div>
 
