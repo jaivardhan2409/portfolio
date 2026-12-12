@@ -10,10 +10,9 @@ export default function JourneySection() {
   return (
     <section
       id="journey"
-      className="relative border-t border-white/10 px-6 py-24 sm:px-10 lg:px-16"
+      className="relative border-t border-[var(--border-subtle)] px-6 py-24 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Chapter Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -21,10 +20,10 @@ export default function JourneySection() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#00D4FF]">
-            Chapter 03 / Narrative Timeline
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
+            Timeline
           </span>
-          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-100 sm:text-5xl">
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             Education &amp; Milestones
           </h2>
         </motion.div>
@@ -39,10 +38,10 @@ export default function JourneySection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
-                className="group rounded-3xl border border-white/10 bg-[#19232D] p-6 transition-colors hover:border-[#00D4FF]/40 sm:p-8"
+                className="group rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm transition-colors hover:border-[var(--accent)] sm:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/30 bg-[#090D12] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#00D4FF]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--bg-surface-alt)] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
                     {item.category === "Education" ? (
                       <BookOpen className="h-3.5 w-3.5" />
                     ) : (
@@ -51,24 +50,24 @@ export default function JourneySection() {
                     {item.category}
                   </span>
 
-                  <div className="flex items-center gap-3 font-mono text-xs text-slate-400">
+                  <div className="flex items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-[#00D4FF]" />
+                      <Calendar className="h-3.5 w-3.5 text-[var(--accent)]" />
                       {item.period}
                     </span>
-                    <span className="rounded-md bg-[#090D12] px-2.5 py-1 text-[#00D4FF]">
+                    <span className="rounded-md bg-[var(--bg-surface-alt)] px-2.5 py-1 text-[var(--accent)]">
                       {item.highlight}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="mt-4 font-display text-2xl font-bold text-slate-100">
+                <h3 className="mt-4 font-display text-2xl font-bold text-[var(--text-primary)]">
                   {item.title}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-slate-400">
+                <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
                   {item.organization}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {item.description}
                 </p>
               </motion.article>
@@ -80,10 +79,10 @@ export default function JourneySection() {
         <div className="mt-24">
           <div className="mb-8 flex items-center justify-between">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#00D4FF]">
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
                 Verified Credentials
               </span>
-              <h3 className="mt-2 font-display text-3xl font-bold text-slate-100">
+              <h3 className="mt-2 font-display text-3xl font-bold text-[var(--text-primary)]">
                 Certifications
               </h3>
             </div>
@@ -98,27 +97,27 @@ export default function JourneySection() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 whileHover={{ y: -4 }}
-                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#19232D] p-7 transition-colors hover:border-[#00D4FF]/50"
+                className="flex flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-sm transition-colors hover:border-[var(--accent)]"
               >
                 <div>
                   <div className="mb-6 flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00D4FF]/30 bg-[#090D12] text-[#00D4FF]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--bg-surface-alt)] text-[var(--accent)]">
                       <ShieldCheck className="h-5 w-5" />
                     </div>
-                    <span className="font-mono text-xs text-[#00D4FF]">
+                    <span className="font-mono text-xs text-[var(--accent)]">
                       {cert.year}
                     </span>
                   </div>
 
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                     {cert.category}
                   </span>
-                  <h4 className="mt-2 font-display text-xl font-bold text-slate-100">
+                  <h4 className="mt-2 font-display text-xl font-bold text-[var(--text-primary)]">
                     {cert.title}
                   </h4>
                 </div>
 
-                <p className="mt-6 border-t border-white/10 pt-4 font-mono text-xs text-slate-400">
+                <p className="mt-6 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs text-[var(--text-muted)]">
                   Issued by {cert.issuer}
                 </p>
               </motion.div>

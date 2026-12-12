@@ -9,6 +9,8 @@ import {
   Compass,
   Mail,
   FileText,
+  Sun,
+  Moon,
 } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -16,36 +18,48 @@ import ProjectsSection from "@/components/ProjectsSection";
 import JourneySection from "@/components/JourneySection";
 import ContactSection from "@/components/ContactSection";
 import { FloatingDock, type DockItem } from "@/components/ui/floating-dock";
+import { useTheme } from "@/components/ThemeProvider";
 import { PROFILE } from "@/data/portfolio";
 
 const CuteBot3D = dynamic(() => import("@/components/CuteBot3D"), {
   ssr: false,
 });
 
-const DOCK_ITEMS: DockItem[] = [
-  { title: "Home", icon: <Home className="h-4 w-4" />, href: "#home" },
-  { title: "About", icon: <User className="h-4 w-4" />, href: "#about" },
-  {
-    title: "Projects",
-    icon: <FolderGit2 className="h-4 w-4" />,
-    href: "#projects",
-  },
-  {
-    title: "Journey",
-    icon: <Compass className="h-4 w-4" />,
-    href: "#journey",
-  },
-  { title: "Contact", icon: <Mail className="h-4 w-4" />, href: "#contact" },
-  {
-    title: "Resume",
-    icon: <FileText className="h-4 w-4" />,
-    href: PROFILE.resumeUrl,
-    external: true,
-  },
-];
-
 export default function PortfolioPage() {
   const [activeSection, setActiveSection] = useState("home");
+  const { theme, toggleTheme } = useTheme();
+
+  const dockItems: DockItem[] = [
+    { title: "Home", icon: <Home className="h-4 w-4" />, href: "#home" },
+    { title: "About", icon: <User className="h-4 w-4" />, href: "#about" },
+    {
+      title: "Projects",
+      icon: <FolderGit2 className="h-4 w-4" />,
+      href: "#projects",
+    },
+    {
+      title: "Journey",
+      icon: <Compass className="h-4 w-4" />,
+      href: "#journey",
+    },
+    { title: "Contact", icon: <Mail className="h-4 w-4" />, href: "#contact" },
+    {
+      title: "Resume",
+      icon: <FileText className="h-4 w-4" />,
+      href: PROFILE.resumeUrl,
+      external: true,
+    },
+    {
+      title: theme === "dark" ? "Light Mode" : "Dark Mode",
+      icon:
+        theme === "dark" ? (
+          <Sun className="h-4 w-4" />
+        ) : (
+          <Moon className="h-4 w-4" />
+        ),
+      onClick: toggleTheme,
+    },
+  ];
 
   useEffect(() => {
     const sectionIds = ["home", "about", "projects", "journey", "contact"];
@@ -69,7 +83,7 @@ export default function PortfolioPage() {
   }, []);
 
   return (
-    <main className="editorial-grid relative min-h-screen bg-[#090D12] text-slate-100">
+    <main className="editorial-grid relative min-h-screen bg-[var(--bg-dominant)] text-[var(--text-primary)]">
       <HeroSection />
       <AboutSection />
       <ProjectsSection />
@@ -80,7 +94,7 @@ export default function PortfolioPage() {
       <CuteBot3D activeSection={activeSection} />
 
       {/* Aceternity Floating Dock */}
-      <FloatingDock items={DOCK_ITEMS} />
+      <FloatingDock items={dockItems} />
     </main>
   );
 }

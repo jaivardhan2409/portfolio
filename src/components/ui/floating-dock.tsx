@@ -13,8 +13,9 @@ import { cn } from "@/lib/utils";
 export interface DockItem {
   title: string;
   icon: React.ReactNode;
-  href: string;
+  href?: string;
   external?: boolean;
+  onClick?: () => void;
 }
 
 export function FloatingDock({
@@ -32,7 +33,7 @@ export function FloatingDock({
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "fixed bottom-5 left-1/2 z-50 flex h-14 -translate-x-1/2 items-end gap-2.5 rounded-2xl border border-white/10 bg-[#19232D]/85 px-3.5 pb-2.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]",
+        "fixed bottom-5 left-1/2 z-50 flex h-14 -translate-x-1/2 items-end gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-dock)] px-3.5 pb-2.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.22)]",
         className
       )}
     >
@@ -49,14 +50,16 @@ function DockIcon({
   icon,
   href,
   external,
+  onClick,
 }: {
   mouseX: MotionValue<number>;
   title: string;
   icon: React.ReactNode;
-  href: string;
+  href?: string;
   external?: boolean;
+  onClick?: () => void;
 }) {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
 
   const distance = useTransform(mouseX, (val) => {
@@ -70,31 +73,55 @@ function DockIcon({
   const width = useSpring(widthSync, { mass: 0.1, stiffness: 180, damping: 14 });
   const height = useSpring(heightSync, { mass: 0.1, stiffness: 180, damping: 14 });
 
-  return (
-    <motion.a
-      ref={ref}
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noreferrer" : undefined}
-      aria-label={title}
-      style={{ width, height }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="relative flex aspect-square items-center justify-center rounded-xl border border-white/10 bg-[#090D12]/90 text-slate-300 transition-colors hover:border-[#00D4FF]/60 hover:text-[#00D4FF]"
-    >
+  const innerContent = (
+    <>
       <AnimatePresence>
         {hovered && (
           <motion.span
             initial={{ opacity: 0, y: 6, x: "-50%" }}
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 4, x: "-50%" }}
-            className="pointer-events-none absolute -top-9 left-1/2 whitespace-nowrap rounded-md border border-[#00D4FF]/30 bg-[#19232D] px-2.5 py-1 font-mono text-[11px] text-slate-100 shadow-lg"
+            className="pointer-events-none absolute -top-9 left-1/2 whitespace-nowrap rounded-md border border-[var(--border-accent)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)] shadow-lg"
           >
             {title}
           </motion.span>
         )}
       </AnimatePresence>
       <span className="flex h-4 w-4 items-center justify-center">{icon}</span>
-    </motion.a>
+    </>
+  );
+
+  const sharedClass =
+    "relative flex aspect-square items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]";
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ width, height }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="flex items-center justify-center"
+    >
+      {onClick ? (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={title}
+          className={cn(sharedClass, "h-full w-full cursor-pointer")}
+        >
+          {innerContent}
+        </button>
+      ) : (
+        <a
+          href={href || "#"}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noreferrer" : undefined}
+          aria-label={title}
+          className={cn(sharedClass, "h-full w-full")}
+        >
+          {innerContent}
+        </a>
+      )}
+    </motion.div>
   );
 }

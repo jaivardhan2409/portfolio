@@ -47,8 +47,8 @@ export function TracingBeam({
   return (
     <div ref={ref} className={cn("relative mx-auto w-full", className)}>
       <div className="absolute -left-2 top-2 hidden md:block lg:-left-10">
-        <div className="flex h-4 w-4 items-center justify-center rounded-full border border-[#00D4FF]/50 bg-[#19232D] shadow-[0_0_12px_rgba(0,212,255,0.45)]">
-          <div className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+        <div className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--border-accent)] bg-[var(--bg-surface)] shadow-[0_0_12px_var(--accent-glow)]">
+          <div className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
         </div>
         {svgHeight > 0 && (
           <svg
@@ -61,7 +61,7 @@ export function TracingBeam({
             <motion.path
               d={`M 1 0 V ${svgHeight}`}
               fill="none"
-              stroke="rgba(255,255,255,0.08)"
+              stroke="var(--border-subtle)"
               strokeWidth="1.5"
             />
             <motion.path
@@ -79,10 +79,10 @@ export function TracingBeam({
                 y1={y1}
                 y2={y2}
               >
-                <stop stopColor="#00D4FF" stopOpacity="0" />
-                <stop stopColor="#00D4FF" />
+                <stop stopColor="var(--accent)" stopOpacity="0" />
+                <stop stopColor="var(--accent)" />
                 <stop offset="0.5" stopColor="#38BDF8" />
-                <stop offset="1" stopColor="#00D4FF" stopOpacity="0" />
+                <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
               </motion.linearGradient>
             </defs>
           </svg>

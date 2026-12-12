@@ -317,19 +317,19 @@ export default function CuteBot3D({
               key={displayMessage}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2 rounded-full border border-[#00D4FF]/30 bg-[#19232D]/95 px-3 py-1.5 font-mono text-[11px] text-slate-200 shadow-lg backdrop-blur-md"
+              className="flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-primary)] shadow-lg backdrop-blur-md"
             >
-              <Sparkles className="h-3 w-3 shrink-0 text-[#00D4FF]" />
+              <Sparkles className="h-3 w-3 shrink-0 text-[var(--accent)]" />
               <span>{displayMessage}</span>
             </motion.div>
 
             {/* 3D Canvas Viewport */}
-            <div className="relative h-40 w-40 overflow-hidden rounded-2xl border border-white/10 bg-[#19232D]/70 shadow-[0_16px_48px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:h-44 sm:w-44">
+            <div className="relative h-40 w-40 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-dock)] shadow-[0_16px_48px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:h-44 sm:w-44">
               <button
                 type="button"
                 onClick={() => setMinimized(true)}
                 aria-label="Minimize 3D companion"
-                className="absolute right-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-[#090D12]/80 text-slate-400 transition-colors hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
+                className="absolute right-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
               >
                 <Minimize2 className="h-3 w-3" />
               </button>
@@ -383,11 +383,11 @@ export default function CuteBot3D({
           animate={{ scale: 1, opacity: 1 }}
           onClick={() => setMinimized(false)}
           aria-label="Open 3D companion"
-          className="flex items-center gap-2 rounded-full border border-[#00D4FF]/40 bg-[#19232D]/95 px-3.5 py-2 font-mono text-xs text-[#00D4FF] shadow-lg backdrop-blur-md transition-transform hover:scale-105"
+          className="flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs text-[var(--accent)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
         >
           <Bot className="h-4 w-4" />
           <span>Bot</span>
-          <Maximize2 className="h-3 w-3 text-slate-400" />
+          <Maximize2 className="h-3 w-3 text-[var(--text-muted)]" />
         </motion.button>
       )}
     </div>

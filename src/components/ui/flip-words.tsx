@@ -34,7 +34,7 @@ export function FlipWords({
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="inline-block text-[#00D4FF]"
+          className="inline-block text-[var(--accent)]"
         >
           {currentWord}
         </motion.span>

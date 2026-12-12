@@ -14,10 +14,9 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative border-t border-white/10 px-6 py-24 sm:px-10 lg:px-16"
+      className="relative border-t border-[var(--border-subtle)] px-6 py-24 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Chapter Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -26,14 +25,14 @@ export default function ProjectsSection() {
           className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#00D4FF]">
-              Chapter 02 / Selected Work
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
+              Selected Work
             </span>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-100 sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
               Staggered 3D Showcase
             </h2>
           </div>
-          <p className="max-w-md font-mono text-xs leading-relaxed text-slate-400">
+          <p className="max-w-md font-mono text-xs leading-relaxed text-[var(--text-muted)]">
             Hover any card to inspect spatial depth. Built with modular architecture, clean state pipelines, and production-grade APIs.
           </p>
         </motion.div>
@@ -48,30 +47,30 @@ export default function ProjectsSection() {
             className="mb-14"
           >
             <CardContainer containerClassName="w-full" className="w-full">
-              <CardBody className="grid w-full gap-8 rounded-3xl border border-white/10 bg-[#19232D] p-8 shadow-2xl lg:grid-cols-12 lg:p-10">
+              <CardBody className="grid w-full gap-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 shadow-xl lg:grid-cols-12 lg:p-10">
                 <div className="flex flex-col justify-between lg:col-span-7">
                   <div>
                     <CardItem translateZ={30} className="mb-4 flex items-center gap-3">
-                      <span className="font-mono text-xs text-[#00D4FF]">
+                      <span className="font-mono text-xs text-[var(--accent)]">
                         {featured.index} / FEATURED MVP
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00D4FF]/30 bg-[#090D12] px-3 py-1 font-mono text-[11px] text-[#00D4FF]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--bg-surface-alt)] px-3 py-1 font-mono text-[11px] text-[var(--accent)]">
                         <Sparkles className="h-3 w-3" />
                         Google Gemini LLM
                       </span>
                     </CardItem>
 
                     <CardItem translateZ={45}>
-                      <h3 className="font-display text-3xl font-bold text-slate-100 sm:text-4xl">
+                      <h3 className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
                         {featured.title}
                       </h3>
-                      <p className="mt-1 font-mono text-sm text-[#00D4FF]">
+                      <p className="mt-1 font-mono text-sm text-[var(--accent)]">
                         {featured.subtitle}
                       </p>
                     </CardItem>
 
                     <CardItem translateZ={30}>
-                      <p className="mt-5 text-base leading-relaxed text-slate-300">
+                      <p className="mt-5 text-base leading-relaxed text-[var(--text-secondary)]">
                         {featured.description}
                       </p>
                     </CardItem>
@@ -81,9 +80,9 @@ export default function ProjectsSection() {
                         {featured.metrics.map((metric) => (
                           <div
                             key={metric}
-                            className="flex items-center gap-2.5 font-mono text-xs text-slate-300"
+                            className="flex items-center gap-2.5 font-mono text-xs text-[var(--text-secondary)]"
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                             <span>{metric}</span>
                           </div>
                         ))}
@@ -91,12 +90,12 @@ export default function ProjectsSection() {
                     )}
                   </div>
 
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6">
                     <CardItem translateZ={25} className="flex flex-wrap gap-2">
                       {featured.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-lg border border-white/10 bg-[#090D12] px-3 py-1 font-mono text-xs text-slate-300"
+                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-3 py-1 font-mono text-xs text-[var(--text-secondary)]"
                         >
                           {tag}
                         </span>
@@ -108,7 +107,7 @@ export default function ProjectsSection() {
                         href={featured.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#090D12] px-4 py-2 font-mono text-xs text-slate-200 transition-colors hover:border-[#00D4FF]/60 hover:text-[#00D4FF]"
+                        className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-4 py-2 font-mono text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                       >
                         <FiGithub className="h-3.5 w-3.5" />
                         Source
@@ -117,7 +116,7 @@ export default function ProjectsSection() {
                         href={featured.demo}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#00D4FF] px-4 py-2 font-mono text-xs font-semibold text-[#090D12] transition-shadow hover:shadow-[0_0_20px_rgba(0,212,255,0.45)]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 font-mono text-xs font-semibold text-[var(--accent-contrast)] transition-shadow hover:shadow-[0_0_20px_var(--accent-glow)]"
                       >
                         Live Preview
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -129,10 +128,10 @@ export default function ProjectsSection() {
                 {/* Interactive Audio Wave / LLM Pipeline Visual */}
                 <CardItem
                   translateZ={60}
-                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#090D12] p-6 lg:col-span-5"
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] p-6 lg:col-span-5"
                 >
-                  <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono text-xs text-slate-400">
-                    <span className="flex items-center gap-2 text-[#00D4FF]">
+                  <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4 font-mono text-xs text-[var(--text-muted)]">
+                    <span className="flex items-center gap-2 text-[var(--accent)]">
                       <Radio className="h-4 w-4 animate-pulse" />
                       LLM_PIPELINE_ACTIVE
                     </span>
@@ -153,15 +152,15 @@ export default function ProjectsSection() {
                             delay: idx * 0.08,
                             ease: "easeInOut",
                           }}
-                          className="w-2 rounded-full bg-gradient-to-t from-[#19232D] via-[#00D4FF]/70 to-[#00D4FF]"
+                          className="w-2 rounded-full bg-gradient-to-t from-[var(--bg-surface)] via-[var(--accent)]/70 to-[var(--accent)]"
                         />
                       )
                     )}
                   </div>
 
-                  <div className="rounded-xl border border-white/10 bg-[#19232D]/70 p-3.5 font-mono text-[11px] text-slate-300">
-                    <div className="text-slate-500">pipeline.orchestrate()</div>
-                    <div className="mt-1 text-[#00D4FF]">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                    <div className="text-[var(--text-muted)]">pipeline.orchestrate()</div>
+                    <div className="mt-1 text-[var(--accent)]">
                       &gt; Match confidence: 98.4%
                     </div>
                   </div>
@@ -183,13 +182,13 @@ export default function ProjectsSection() {
               className={idx % 2 === 1 ? "md:mt-12" : ""}
             >
               <CardContainer containerClassName="w-full" className="w-full">
-                <CardBody className="flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#19232D] p-8 transition-colors hover:border-[#00D4FF]/40">
+                <CardBody className="flex h-full flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 shadow-sm transition-colors hover:border-[var(--accent)]">
                   <div>
                     <CardItem
                       translateZ={25}
                       className="mb-4 flex items-center justify-between"
                     >
-                      <span className="font-mono text-xs text-[#00D4FF]">
+                      <span className="font-mono text-xs text-[var(--accent)]">
                         {project.index} / PROJECT
                       </span>
                       <div className="flex items-center gap-2">
@@ -198,7 +197,7 @@ export default function ProjectsSection() {
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`${project.title} source code`}
-                          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#090D12] text-slate-300 transition-colors hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                         >
                           <FiGithub className="h-4 w-4" />
                         </a>
@@ -207,7 +206,7 @@ export default function ProjectsSection() {
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`${project.title} live preview`}
-                          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#090D12] text-slate-300 transition-colors hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                         >
                           <ArrowUpRight className="h-4 w-4" />
                         </a>
@@ -215,16 +214,16 @@ export default function ProjectsSection() {
                     </CardItem>
 
                     <CardItem translateZ={40}>
-                      <h3 className="font-display text-2xl font-bold text-slate-100">
+                      <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
                         {project.title}
                       </h3>
-                      <p className="mt-1 font-mono text-xs text-slate-400">
+                      <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
                         {project.subtitle}
                       </p>
                     </CardItem>
 
                     <CardItem translateZ={25}>
-                      <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
                         {project.description}
                       </p>
                     </CardItem>
@@ -232,12 +231,12 @@ export default function ProjectsSection() {
 
                   <CardItem
                     translateZ={20}
-                    className="mt-8 flex flex-wrap gap-2 border-t border-white/10 pt-5"
+                    className="mt-8 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-5"
                   >
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-lg border border-white/10 bg-[#090D12] px-3 py-1 font-mono text-[11px] text-slate-300"
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
                       >
                         {tag}
                       </span>
