@@ -107,9 +107,8 @@ export default function CuteBot3D({
             src="/mascots/tux.bexode"
             mood="80"
             moments="wave,party,love,cool,laugh,wink"
+            className="h-[115px] w-[115px] sm:h-[175px] sm:w-[175px]"
             style={{
-              width: "175px",
-              height: "175px",
               display: "block",
               background: "transparent",
             }}

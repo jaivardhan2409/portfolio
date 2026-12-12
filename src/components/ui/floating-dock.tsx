@@ -79,8 +79,8 @@ export function FloatingDock({
         aberration={3}
         frost={0.75}
         radius={24}
-        className="shadow-[0_14px_44px_rgb(0_0_0/0.24),inset_0_1px_0_rgb(255_255_255/0.45)]"
-        contentClassName="flex h-16 items-center gap-2.5 px-3.5"
+        className="max-w-[calc(100vw-1.25rem)] shadow-[0_14px_44px_rgb(0_0_0/0.24),inset_0_1px_0_rgb(255_255_255/0.45)]"
+        contentClassName="flex h-14 items-center gap-1.5 px-2.5 sm:h-16 sm:gap-2.5 sm:px-3.5"
       >
         {items.map((item) => (
           <DockIcon

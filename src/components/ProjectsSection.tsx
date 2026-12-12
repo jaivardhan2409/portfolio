@@ -44,7 +44,7 @@ export default function ProjectsSection() {
             className="mb-14"
           >
             <CardContainer containerClassName="w-full" className="w-full">
-              <CardBody className="grid w-full gap-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 shadow-xl lg:grid-cols-12 lg:p-10">
+              <CardBody className="grid w-full gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-xl sm:gap-8 sm:p-8 lg:grid-cols-12 lg:p-10">
                 <div className="flex flex-col justify-between lg:col-span-7">
                   <div>
                     <CardItem

@@ -16,7 +16,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden px-6 pb-20 pt-10 sm:px-10 lg:px-16"
+      className="relative flex flex-col justify-between overflow-hidden px-5 pb-14 pt-6 sm:px-10 lg:min-h-screen lg:px-16 lg:pb-20 lg:pt-10"
     >
       <Spotlight
         className="-top-32 left-0 md:-top-20 md:left-40"
@@ -53,9 +53,9 @@ export default function HeroSection() {
       </motion.header>
 
       {/* Hero Main Grid */}
-      <div className="relative z-10 my-auto grid items-center gap-12 py-12 lg:grid-cols-12">
+      <div className="relative z-10 my-auto grid items-center gap-8 py-6 sm:gap-12 sm:py-12 lg:grid-cols-12">
         {/* Left: Compact Editorial Intro */}
-        <div className="lg:col-span-7">
+        <div className="order-2 lg:order-1 lg:col-span-7">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -120,9 +120,9 @@ export default function HeroSection() {
           initial={{ opacity: 0, scale: 0.94, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.25 }}
-          className="lg:col-span-5"
+          className="order-1 lg:order-2 lg:col-span-5"
         >
-          <div className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:ml-auto lg:mr-0">
+          <div className="relative mx-auto w-full max-w-[230px] sm:max-w-sm lg:ml-auto lg:mr-0">
             <div className="absolute -inset-3 rounded-[2rem] bg-[var(--accent-glow)] opacity-35 blur-2xl" />
             <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 shadow-2xl">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--bg-surface-alt)]">

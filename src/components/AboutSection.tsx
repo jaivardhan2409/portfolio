@@ -164,7 +164,7 @@ export default function AboutSection() {
                 </h3>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                 {group.items.map((tech, idx) => (
                   <motion.div
                     key={tech}
@@ -173,12 +173,12 @@ export default function AboutSection() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: idx * 0.03 }}
                     whileHover={{ y: -2 }}
-                    className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-4 py-3 transition-colors hover:border-[var(--accent)]"
+                    className="flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-3 py-2.5 transition-colors hover:border-[var(--accent)] sm:gap-3 sm:px-4 sm:py-3"
                   >
                     {TECH_ICON_MAP[tech] || (
                       <Code2 className="h-4 w-4 text-[var(--accent)]" />
                     )}
-                    <span className="text-sm font-medium text-[var(--text-primary)]">
+                    <span className="truncate text-xs font-medium text-[var(--text-primary)] sm:text-sm">
                       {tech}
                     </span>
                   </motion.div>
