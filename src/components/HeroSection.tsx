@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDownRight, Download, MapPin, Moon, Sun } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
@@ -66,35 +67,43 @@ export default function HeroSection() {
         </div>
       </motion.header>
 
-      {/* Oversized Editorial Headline */}
-      <div className="relative z-10 my-auto py-14">
-        <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="font-display text-5xl font-extrabold leading-[0.94] tracking-tight text-[var(--text-primary)] sm:text-7xl md:text-8xl lg:text-[6.5rem]"
-        >
-          JAIVARDHAN
-          <br />
-          SINGH<span className="text-[var(--accent)]">.</span>
-        </motion.h1>
+      {/* Hero Main Grid */}
+      <div className="relative z-10 my-auto grid items-center gap-12 py-12 lg:grid-cols-12">
+        {/* Left: Compact Editorial Intro */}
+        <div className="lg:col-span-7">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl lg:text-6xl"
+          >
+            Jaivardhan Singh<span className="text-[var(--accent)]">.</span>
+          </motion.h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end"
-        >
-          <div className="lg:col-span-7">
-            <div className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
-              <FlipWords words={PROFILE.rolesRotating} />
-            </div>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              {PROFILE.bio}
-            </p>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.22 }}
+            className="mt-4 font-display text-xl font-semibold text-[var(--text-primary)] sm:text-2xl"
+          >
+            <FlipWords words={PROFILE.rolesRotating} />
+          </motion.div>
 
-          <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.32 }}
+            className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+          >
+            {PROFILE.bio}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.42 }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
@@ -111,6 +120,33 @@ export default function HeroSection() {
               Explore Work
               <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
+          </motion.div>
+        </div>
+
+        {/* Right: Framed Profile Portrait */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.25 }}
+          className="lg:col-span-5"
+        >
+          <div className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:ml-auto lg:mr-0">
+            <div className="absolute -inset-3 rounded-[2rem] bg-[var(--accent-glow)] opacity-35 blur-2xl" />
+            <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 shadow-2xl">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--bg-surface-alt)]">
+                <Image
+                  src="/profile.PNG"
+                  alt={PROFILE.name}
+                  fill
+                  priority
+                  className="object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                />
+              </div>
+              <div className="mt-3 flex items-center justify-between px-2 pb-1 font-mono text-[11px] text-[var(--text-muted)]">
+                <span>{PROFILE.name}</span>
+                <span className="text-[var(--accent)]">{PROFILE.role}</span>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
