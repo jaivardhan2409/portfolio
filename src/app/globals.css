@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  /* 70% Dominant - Main Canvas */
+  --bg-dominant: #090D12;
+  /* 30% Secondary - Elevated Surfaces, Borders & Muted Ink */
+  --bg-surface: #19232D;
+  --bg-surface-elevated: #202D3A;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-surface: rgba(0, 212, 255, 0.22);
+  --text-primary: #F1F5F9;
+  --text-muted: #94A3B8;
+  /* 10% Accent - Electric Cyan */
+  --accent-cyan: #00D4FF;
+  --accent-cyan-soft: rgba(0, 212, 255, 0.14);
+}
+
+@theme inline {
+  --font-display: var(--font-syne), sans-serif;
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --color-dominant: #090D12;
+  --color-surface: #19232D;
+  --color-accent: #00D4FF;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dominant);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-dominant);
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom editorial grid background */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090D12;
+}
+::-webkit-scrollbar-thumb {
+  background: #19232D;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00D4FF;
+}
+
+::selection {
+  background: rgba(0, 212, 255, 0.25);
+  color: #ffffff;
+}

@@ -1,0 +1,224 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Check, Copy, Mail, Send, ArrowUpRight } from "lucide-react";
+import { FiGithub, FiLinkedin } from "react-icons/fi";
+import { PROFILE } from "@/data/portfolio";
+
+export default function ContactSection() {
+  const [copied, setCopied] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Fallback ignored if clipboard blocked
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setFormData({ name: "", email: "", message: "" });
+    setTimeout(() => setSubmitted(false), 4000);
+  };
+
+  return (
+    <section
+      id="contact"
+      className="relative border-t border-white/10 px-6 pb-32 pt-24 sm:px-10 lg:px-16"
+    >
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="mb-14"
+        >
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#00D4FF]">
+            Chapter 04 / Direct Connect
+          </span>
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-100 sm:text-6xl">
+            Let&apos;s build something sharp.
+          </h2>
+        </motion.div>
+
+        <div className="grid gap-8 lg:grid-cols-12">
+          {/* Contact Channels */}
+          <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+            <div className="rounded-3xl border border-white/10 bg-[#19232D] p-8">
+              <p className="text-base leading-relaxed text-slate-300">
+                Open to full-stack engineering roles, collaborative builds, and
+                interesting technical conversations. Reach out directly or copy
+                my email below.
+              </p>
+
+              <div className="mt-8 space-y-3">
+                <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#090D12] p-4">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="flex items-center gap-3 text-sm text-slate-200 hover:text-[#00D4FF]"
+                  >
+                    <Mail className="h-4 w-4 text-[#00D4FF]" />
+                    <span className="font-mono text-xs sm:text-sm">
+                      {PROFILE.email}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#19232D] px-2.5 py-1.5 font-mono text-[11px] text-slate-300 transition-colors hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#00D4FF]" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#090D12] p-4 text-slate-200 transition-colors hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
+                >
+                  <span className="flex items-center gap-3 font-mono text-xs sm:text-sm">
+                    <FiGithub className="h-4 w-4 text-[#00D4FF]" />
+                    github.com/jaivardhan2409
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#090D12] p-4 text-slate-200 transition-colors hover:border-[#00D4FF]/50 hover:text-[#00D4FF]"
+                >
+                  <span className="flex items-center gap-3 font-mono text-xs sm:text-sm">
+                    <FiLinkedin className="h-4 w-4 text-[#00D4FF]" />
+                    linkedin.com/in/jaivardhan2409
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-white/10 bg-[#19232D] px-8 py-5 font-mono text-xs text-slate-400">
+              <span>{new Date().getFullYear()} Jaivardhan Singh. Built with Next.js, Aceternity UI &amp; React Three Fiber.</span>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#19232D] p-8 lg:col-span-7"
+          >
+            <div className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block font-mono text-xs uppercase tracking-wider text-slate-400"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    placeholder="Your name"
+                    className="w-full rounded-xl border border-white/10 bg-[#090D12] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-[#00D4FF] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block font-mono text-xs uppercase tracking-wider text-slate-400"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    placeholder="you@domain.com"
+                    className="w-full rounded-xl border border-white/10 bg-[#090D12] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-[#00D4FF] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block font-mono text-xs uppercase tracking-wider text-slate-400"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={5}
+                  required
+                  value={formData.message}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  placeholder="Tell me about your project or opportunity..."
+                  className="w-full resize-none rounded-xl border border-white/10 bg-[#090D12] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-[#00D4FF] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-full bg-[#00D4FF] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#090D12] transition-shadow hover:shadow-[0_0_24px_rgba(0,212,255,0.45)]"
+              >
+                <Send className="h-3.5 w-3.5" />
+                Send Message
+              </button>
+
+              {submitted && (
+                <motion.span
+                  initial={{ opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="inline-flex items-center gap-2 font-mono text-xs text-[#00D4FF]"
+                >
+                  <Check className="h-4 w-4" />
+                  Transmission received. I will respond shortly.
+                </motion.span>
+              )}
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
