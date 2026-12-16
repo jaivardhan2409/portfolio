@@ -55,8 +55,19 @@ export function LiquidGlass({
   const [mode, setMode] = useState<"pending" | "simple" | "opaque">("pending");
 
   useEffect(() => {
+    const isSmallScreen = window.matchMedia("(max-width: 768px)").matches;
+    const isLowPower =
+      typeof navigator.hardwareConcurrency === "number" &&
+      navigator.hardwareConcurrency <= 4;
     if (prefersReducedTransparency()) setMode("opaque");
-    else if (isSafariLike() || !supportsUrlBackdropFilter()) setMode("simple");
+    else if (
+      isSafariLike() ||
+      !supportsUrlBackdropFilter() ||
+      isSmallScreen ||
+      isLowPower
+    ) {
+      setMode("simple");
+    }
   }, []);
 
   useEffect(() => {

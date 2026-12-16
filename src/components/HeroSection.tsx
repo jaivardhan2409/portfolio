@@ -123,7 +123,7 @@ export default function HeroSection() {
           className="order-1 lg:order-2 lg:col-span-5"
         >
           <div className="relative mx-auto w-full max-w-[230px] sm:max-w-sm lg:ml-auto lg:mr-0">
-            <div className="absolute -inset-3 rounded-[2rem] bg-[var(--accent-glow)] opacity-35 blur-2xl" />
+            <div className="hidden sm:block absolute -inset-3 rounded-[2rem] bg-[var(--accent-glow)] opacity-35 blur-2xl" />
             <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 shadow-2xl">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--bg-surface-alt)]">
                 <Image
