@@ -27,6 +27,7 @@ const CuteBot3D = dynamic(() => import("@/components/CuteBot3D"), {
 
 export default function PortfolioPage() {
   const [activeSection, setActiveSection] = useState("home");
+  const [showBot, setShowBot] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
   const dockItems: DockItem[] = [
@@ -82,6 +83,28 @@ export default function PortfolioPage() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const ok =
+      window.matchMedia("(min-width: 768px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!ok) return;
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === "function") {
+      const id = win.requestIdleCallback(() => setShowBot(true), {
+        timeout: 1500,
+      });
+      return () => win.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(() => setShowBot(true), 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <main className="editorial-grid relative min-h-screen bg-[var(--bg-dominant)] text-[var(--text-primary)]">
       <HeroSection />
@@ -90,8 +113,8 @@ export default function PortfolioPage() {
       <JourneySection />
       <ContactSection />
 
-      {/* Persistent 3D Cute Mini-Bot Companion */}
-      <CuteBot3D activeSection={activeSection} />
+      {/* Persistent 3D Mascot Companion (desktop & reduced-motion-safe, idle-loaded) */}
+      {showBot && <CuteBot3D activeSection={activeSection} />}
 
       {/* Aceternity Floating Dock */}
       <FloatingDock items={dockItems} />

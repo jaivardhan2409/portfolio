@@ -20,7 +20,7 @@ export default function NotFoundView() {
 
   return (
     <>
-      <Script src="/mascots/exode-mascot.js" strategy="afterInteractive" />
+      <Script src="/mascots/exode-mascot.js" strategy="lazyOnload" />
 
       <main className="editorial-grid relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--bg-dominant)] px-6 py-16 text-[var(--text-primary)]">
         <Spotlight

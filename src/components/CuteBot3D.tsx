@@ -74,7 +74,7 @@ export default function CuteBot3D({
 
   return (
     <>
-      <Script src="/mascots/exode-mascot.js" strategy="afterInteractive" />
+      <Script src="/mascots/exode-mascot.js" strategy="lazyOnload" />
 
       <div className="fixed bottom-20 right-3 z-40 flex flex-col items-end gap-1 sm:bottom-5 sm:right-5">
         <motion.div
