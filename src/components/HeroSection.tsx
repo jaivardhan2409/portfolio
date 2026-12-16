@@ -127,9 +127,10 @@ export default function HeroSection() {
             <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 shadow-2xl">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--bg-surface-alt)]">
                 <Image
-                  src="/profile.PNG"
+                  src="/profile.webp"
                   alt={PROFILE.name}
                   fill
+                  sizes="(max-width: 640px) 230px, 384px"
                   priority
                   className="object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
                 />
