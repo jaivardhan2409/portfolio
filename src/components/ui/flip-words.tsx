@@ -30,10 +30,10 @@ export function FlipWords({
       <AnimatePresence mode="wait">
         <motion.span
           key={currentWord}
-          initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
           className="inline-block text-[var(--accent)]"
         >
           {currentWord}
