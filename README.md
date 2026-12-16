@@ -1,22 +1,27 @@
-# Jaivardhan Singh - Personal Developer Portfolio
+# Jaivardhan Singh — Personal Developer Portfolio
 
-Welcome to the source code of my personal developer portfolio! This project is a modern, single-page React application built to showcase my skills, projects, and professional background.
+Source code for my personal developer portfolio ([jaivardhan2409.me](https://www.jaivardhan2409.me/)), built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Framer Motion**, and **Aceternity UI** patterns.
 
-## Features
-- **Modern UI**: Dark theme, glassmorphism, glowing gradients, and fluid typography.
-- **Responsive**: Fully optimized for mobile, tablet, and desktop viewing.
-- **Framework**: Built with **React** and **Vite** for rapid tooling and high performance.
-- **Animations**: Driven by **Framer Motion** for smooth scroll reveals and micro-interactions.
-- **Routing**: Utilizes `react-scroll` for seamless, single-page navigation.
+## Highlights
+- **70-30-10 Color System**: Strict Light Mode default (`#F8FAFC` / `#FFFFFF` / `#0099CC`) and Dark Mode (`#090D12` / `#19232D` / `#00D4FF`) defined in `src/app/globals.css` with a persistent theme toggle.
+- **Typography**: `Syne`, `DM Sans`, and `JetBrains Mono` loaded via `next/font/google` (`display: "swap"`).
+- **Aceternity UI & Liquid Glass**: `FloatingDock` with Apple-style `LiquidGlass` refraction (and lightweight fallback on mobile/low-power devices), `Spotlight`, `FlipWords`, and 3D tilt `CardContainer` project showcase.
+- **Interactive 3D Mascot**: ExodeUI's `<exode-mascot>` (`Mr. Tux`) self-hosted in `public/mascots/`, loaded via `lazyOnload` on desktop (`>= 768px`) after browser idle.
+- **Performance**: Static export (`output: 'export'`), WebP profile portrait (`public/profile.webp`), lazy-loaded below-the-fold sections via `next/dynamic`, and custom 404 page (`src/app/not-found.tsx`).
+- **Iconography**: Vector icons via `lucide-react` and `react-icons` (zero Unicode emojis).
+
+## Tech Stack
+- **Framework**: Next.js 15 (App Router, Static Export)
+- **Language**: TypeScript + React 19
+- **Styling & Motion**: Tailwind CSS 4, Framer Motion
+- **Icons**: `lucide-react`, `react-icons`
 
 ## Local Development
 
-If you'd like to run a local instance of this portfolio:
-
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/jaivardhan2409/jaivardhan2409.github.io.git
-   cd jaivardhan2409.github.io
+   git clone https://github.com/jaivardhan2409/portfolio.git
+   cd portfolio
    ```
 
 2. **Install dependencies:**
@@ -29,16 +34,17 @@ If you'd like to run a local instance of this portfolio:
    npm run dev
    ```
 
+4. **Build static export:**
+   ```bash
+   npm run build
+   ```
+   The static output is generated in `./out`.
+
 ## Deployment
-
-This portfolio is configured to automatically deploy to GitHub Pages anytime a merge happens on the `main` or `portfolio-v1` branch via **GitHub Actions**.
-
-- **Workflow File:** `.github/workflows/deploy.yml`
-- The `public/CNAME` file determines the custom domain when the site is published.
+- **GitHub Pages**: Automatically builds and deploys `./out` on pushes to `main` via `.github/workflows/deploy.yml`, using `CNAME` (`jaivardhan2409.me`).
+- **Vercel**: Also supports zero-config deployment from `main`.
 
 ## Customization
-
-The design tokens (colors, fonts, gradients) map to simple CSS variables found in `src/styles/global.css`. You can easily tweak these to overhaul the portfolio's aesthetics.
-
----
-*Powered by Google Fonts, React-Icons, and Vite.*
+- **Content**: Update profile details, categorized skills, projects, and certifications in `src/data/portfolio.ts`.
+- **Theme Tokens**: Adjust Light/Dark 70-30-10 CSS variables in `src/app/globals.css`.
+- **Design & Agent Guidelines**: See `PRD.md`, `DESIGN.md`, and `AGENTS.md`.
