@@ -47,4 +47,3 @@ Source code for my personal developer portfolio ([jaivardhan2409.me](https://www
 ## Customization
 - **Content**: Update profile details, categorized skills, projects, and certifications in `src/data/portfolio.ts`.
 - **Theme Tokens**: Adjust Light/Dark 70-30-10 CSS variables in `src/app/globals.css`.
-- **Design & Agent Guidelines**: See `PRD.md`, `DESIGN.md`, and `AGENTS.md`.
