@@ -13,14 +13,14 @@ import {
   Moon,
 } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import JourneySection from "@/components/JourneySection";
-import ContactSection from "@/components/ContactSection";
 import { FloatingDock, type DockItem } from "@/components/ui/floating-dock";
 import { useTheme } from "@/components/ThemeProvider";
 import { PROFILE } from "@/data/portfolio";
 
+const AboutSection = dynamic(() => import("@/components/AboutSection"));
+const ProjectsSection = dynamic(() => import("@/components/ProjectsSection"));
+const JourneySection = dynamic(() => import("@/components/JourneySection"));
+const ContactSection = dynamic(() => import("@/components/ContactSection"));
 const CuteBot3D = dynamic(() => import("@/components/CuteBot3D"), {
   ssr: false,
 });
